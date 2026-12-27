@@ -1,0 +1,16 @@
+name: ABOV VST3 Windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build
+      - run: cmake --build build --config Release --target Abov_VST3 --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ABOV-VST3-Windows
+          path: build/Abov_artefacts/Release/VST3
+          if-no-files-found: error
+      - run: cmake --build build --config Release --target AbovTest --parallel
+      - run: ./build/AbovTest_artefacts/Release/AbovTest.exe
